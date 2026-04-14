@@ -1,0 +1,83 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Karyawan {
+  id          String   @id @default(uuid())
+  employeeId  String   @unique
+  name        String
+  role        String
+  dept        String   @default("Umum")
+  status      String   @default("Aktif")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Laporan {
+  id        String   @id @default(uuid())
+  slipId    String   @unique // e.g. "REP-01"
+  title     String
+  type      String   // "Kehadiran", "Keuangan", "Administrasi", "Evaluasi"
+  date      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Penggajian {
+  id               String   @id @default(uuid())
+  slipId           String   @unique
+  name             String
+  role             String
+  gajiPokok        Float
+  tunjanganJabatan Float
+  insentifMedis    Float
+  potonganBPJS     Float
+  pajak            Float
+  status           String   @default("Pending")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Cuti {
+  id          String   @id @default(uuid())
+  leaveId     String   @unique
+  name        String
+  startDate   String
+  endDate     String
+  type        String
+  status      String   @default("Menunggu")
+  reason      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Presensi {
+  id          String   @id @default(uuid())
+  date        String
+  name        String
+  timeIn      String
+  timeOut     String
+  status      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

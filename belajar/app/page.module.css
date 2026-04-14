@@ -1,0 +1,256 @@
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.statCard {
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.statCard::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(30%, -30%);
+  pointer-events: none;
+}
+
+.statCard:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.statHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #94a3b8;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.statIcon {
+  padding: 10px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconBlue {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+}
+
+.iconPurple {
+  background: rgba(168, 85, 247, 0.15);
+  color: #a855f7;
+}
+
+.iconGreen {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+
+.iconOrange {
+  background: rgba(249, 115, 22, 0.15);
+  color: #f97316;
+}
+
+.statValue {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.5px;
+}
+
+.statTrend {
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.trendUp {
+  color: #34d399;
+}
+
+.trendDown {
+  color: #f87171;
+}
+
+.dashboardLayout {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr;
+  gap: 24px;
+}
+
+.card {
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 28px;
+  color: #f1f5f9;
+}
+
+.chartPlaceholder {
+  flex: 1;
+  min-height: 280px;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.chartPlaceholder::before {
+  content: '';
+  position: absolute;
+  top: 25%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.chartPlaceholder::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.bar {
+  flex: 1;
+  background: linear-gradient(to top, #38bdf8, #818cf8);
+  border-radius: 6px 6px 0 0;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.8;
+  cursor: pointer;
+  position: relative;
+}
+
+.bar:hover {
+  opacity: 1;
+  filter: brightness(1.2);
+  transform: scaleY(1.03);
+  transform-origin: bottom;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+.bar:nth-child(even) {
+  background: linear-gradient(to top, #a855f7, #c084fc);
+}
+
+.bar:nth-child(even):hover {
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+}
+
+.activityList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.activityItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.activityItem:hover {
+  background: rgba(255, 255, 255, 0.03);
+  transform: translateX(6px);
+}
+
+.activityIcon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  transition: all 0.3s ease;
+}
+
+.activityItem:hover .activityIcon {
+  background: rgba(56, 189, 248, 0.1);
+  color: #38bdf8;
+  transform: rotate(10deg);
+}
+
+.activityInfo {
+  flex: 1;
+}
+
+.activityTitle {
+  font-weight: 600;
+  color: #f8fafc;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.activityTime {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.activityAmount {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.positive {
+  color: #34d399;
+}
+
+.negative {
+  color: #f87171;
+}
+
+@media (max-width: 1200px) {
+  .dashboardLayout {
+    grid-template-columns: 1fr;
+  }
+}
