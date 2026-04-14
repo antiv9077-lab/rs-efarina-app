@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "description": "Root workspace to run Next.js Frontend and NestJS Backend concurrently",
   "scripts": {
-    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
-    "dev:frontend": "cd belajar && npm run dev",
-    "dev:backend": "cd backend && npm run start:dev",
-    "install:all": "npm install && cd belajar && npm install && cd ../backend && npm install"
+    "dev": "concurrently \"yarn dev:frontend\" \"yarn dev:backend\"",
+    "dev:frontend": "cd belajar && yarn dev",
+    "dev:backend": "cd backend && yarn start:dev",
+    "install:all": "yarn install && cd belajar && yarn install && cd ../backend && yarn install"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
